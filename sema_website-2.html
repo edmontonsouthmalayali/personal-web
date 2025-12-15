@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEMA - South Edmonton Malayalee Association</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo img {
+            height: 60px;
+            width: 60px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #f39c12 100%);
+            color: white;
+            padding: 120px 2rem 80px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn {
+            background: #f39c12;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #e67e22;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #1e3c72;
+            text-align: center;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+        }
+
+        .values {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .values ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .values li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .values li:last-child {
+            border-bottom: none;
+        }
+
+        .values li:before {
+            content: "✓";
+            color: #f39c12;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .event-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #f39c12;
+        }
+
+        .event-item h3 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-date {
+            color: #f39c12;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .contact-item h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            background: #f0f0f0;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            position: relative;
+            margin: auto;
+            padding: 2rem;
+            width: 90%;
+            max-width: 1000px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .modal-caption {
+            color: white;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .modal-caption h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .close-modal:hover {
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+
+            .close-modal {
+                top: 1rem;
+                right: 1rem;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAH0CAYAAADl1t+JAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAP+lSURBVHhe7P0HnFzVtS+M/8//vO++53vP/d77fd/73nvv/d4991x7rr3XuDbYxhhjjDHGGGNjbGwDNmAw2Sbnh" alt="SEMA Logo">
+                <span class="logo-text">SEMA</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>South Edmonton Malayalee Association</h1>
+        <p>Celebrating Kerala's rich culture and heritage in South Edmonton</p>
+        <a href="#contact" class="btn">Join Our Community</a>
+    </section>
+
+    <div class="container">
+        <section id="about" class="section">
+            <h2>About SEMA</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>The South Edmonton Malayalee Association (SEMA) is a vibrant community organization dedicated to preserving and promoting the rich cultural heritage of Kerala among Malayalee families residing in South Edmonton.</p>
+                    <p>We bring together families through cultural celebrations like Onam and Christmas & New Year festivities. Beyond celebrations, SEMA is actively involved in community service through regular blood donation drives and sports activities including our championship-winning boat racing team and cricket tournaments.</p>
+                    <p>Whether you're new to Edmonton or have been here for years, SEMA provides a welcoming space to connect, celebrate, and grow together while giving back to the broader Edmonton community.</p>
+                </div>
+                <div class="values">
+                    <h3>Our Achievements</h3>
+                    <ul>
+                        <li>🏆 2025 Edmonton Cosmopolitans Mela Boat Race Champions</li>
+                        <li>🏏 Active participants in Alberta Premier League Cricket</li>
+                        <li>🩸 Regular blood donation drives with Canadian Blood Services</li>
+                        <li>🎉 Annual Onam and Christmas celebrations</li>
+                        <li>🤝 Strong community bonds and cultural preservation</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>What We Offer</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>🎉 Cultural Events</h3>
+                    <p>Experience authentic Kerala festivals including Onam celebrations, Christmas and New Year festivities that bring our community together.</p>
+                </div>
+                <div class="card">
+                    <h3>🩸 Blood Donation Drives</h3>
+                    <p>Giving back to the community through regular blood donation drives, helping save lives and supporting Canadian Blood Services.</p>
+                </div>
+                <div class="card">
+                    <h3>🚣 Boat Racing Team</h3>
+                    <p>Our championship-winning boat racing team - proud 2025 Edmonton Cosmopolitans Mela Boat Race Champions!</p>
+                </div>
+                <div class="card">
+                    <h3>🏏 Sports & Recreation</h3>
+                    <p>Active participation in Alberta Premier League cricket tournament and other sports activities that unite our community.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="events" class="section">
+            <h2>Upcoming Events</h2>
+            <div class="event-item">
+                <div class="event-date">September 2026</div>
+                <h3>Onam Celebration</h3>
+                <p>Our biggest annual event featuring traditional Onam sadya, pookalam competition, cultural performances, and games for all ages.</p>
+            </div>
+            <div class="event-item">
+                <div class="event-date">December 2025</div>
+                <h3>Christmas & New Year Celebration</h3>
+                <p>Join us for festive celebrations with dinner, music, dance performances, and bringing in the New Year together as a community.</p>
+            </div>
+            <div class="event-item">
+                <div class="event-date">Quarterly</div>
+                <h3>Blood Donation Drive</h3>
+                <p>Be a hero! Participate in our regular blood donation drives in partnership with Canadian Blood Services to help save lives.</p>
+            </div>
+        </section>
+
+        <section id="gallery" class="section">
+            <h2>Event Gallery</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem; color: #666;">
+                Relive the wonderful moments from our community celebrations and achievements
+            </p>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openModal('onam1')">
+                    <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&h=450&fit=crop" alt="Onam Celebration">
+                    <div class="gallery-overlay">
+                        <h3>Onam Celebration 2024</h3>
+                        <p>Traditional pookalam and cultural performances</p>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('boat1')">
+                    <img src="https://images.unsplash.com/photo-1528311907989-0fdfc70da7f0?w=600&h=450&fit=crop" alt="Boat Race Championship">
+                    <div class="gallery-overlay">
+                        <h3>2025 Boat Race Champions</h3>
+                        <p>Edmonton Cosmopolitans Mela winners</p>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('christmas1')">
+                    <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600&h=450&fit=crop" alt="Christmas Celebration">
+                    <div class="gallery-overlay">
+                        <h3>Christmas & New Year 2024</h3>
+                        <p>Festive celebrations with the community</p>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('blood1')">
+                    <img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=600&h=450&fit=crop" alt="Blood Donation Drive">
+                    <div class="gallery-overlay">
+                        <h3>Blood Donation Drive</h3>
+                        <p>Community giving back and saving lives</p>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('cricket1')">
+                    <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600&h=450&fit=crop" alt="Cricket Tournament">
+                    <div class="gallery-overlay">
+                        <h3>Alberta Premier League Cricket</h3>
+                        <p>SEMA team in action at the tournament</p>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('food1')">
+                    <img src="https://images.unsplash.com/photo-1596040033229-a0b4a9844667?w=600&h=450&fit=crop" alt="Traditional Feast">
+                    <div class="gallery-overlay">
+                        <h3>Onam Sadya</h3>
+                        <p>Authentic Kerala feast preparation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="imageModal" class="modal" onclick="closeModal()">
+            <span class="close-modal">&times;</span>
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <img id="modalImage" src="" alt="Gallery Image">
+                <div class="modal-caption">
+                    <h3 id="modalTitle"></h3>
+                    <p id="modalDescription"></p>
+                </div>
+            </div>
+        </div>
+
+        <section id="contact" class="section">
+            <h2>Get In Touch</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📧 Email</h3>
+                    <p>info@semaedmonton.ca</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📱 Phone</h3>
+                    <p>(780) XXX-XXXX</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📍 Location</h3>
+                    <p>South Edmonton<br>Alberta, Canada</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 South Edmonton Malayalee Association (SEMA). All rights reserved.</p>
+        <p>Building community, celebrating culture, creating connections.</p>
+    </footer>
+
+    <script>
+        const galleryData = {
+            onam1: {
+                src: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1200&h=900&fit=crop',
+                title: 'Onam Celebration 2024',
+                description: 'Beautiful pookalam and vibrant cultural performances brought our community together'
+            },
+            boat1: {
+                src: 'https://images.unsplash.com/photo-1528311907989-0fdfc70da7f0?w=1200&h=900&fit=crop',
+                title: '2025 Boat Race Champions',
+                description: 'SEMA team won the championship at Edmonton Cosmopolitans Mela Boat Race Competition 2025'
+            },
+            christmas1: {
+                src: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1200&h=900&fit=crop',
+                title: 'Christmas & New Year Celebration 2024',
+                description: 'Festive season celebrations with dinner, music, and dance performances'
+            },
+            blood1: {
+                src: 'https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=1200&h=900&fit=crop',
+                title: 'Blood Donation Drive',
+                description: 'Community members donating blood and saving lives through our regular drives'
+            },
+            cricket1: {
+                src: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1200&h=900&fit=crop',
+                title: 'Alberta Premier League Cricket',
+                description: 'SEMA team competing in the Alberta Premier League cricket tournament'
+            },
+            food1: {
+                src: 'https://images.unsplash.com/photo-1596040033229-a0b4a9844667?w=1200&h=900&fit=crop',
+                title: 'Onam Sadya Preparation',
+                description: 'Authentic Kerala feast prepared with love by our community volunteers'
+            }
+        };
+
+        function openModal(imageId) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDescription = document.getElementById('modalDescription');
+            
+            const data = galleryData[imageId];
+            modalImg.src = data.src;
+            modalTitle.textContent = data.title;
+            modalDescription.textContent = data.description;
+            
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
